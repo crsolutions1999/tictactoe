@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { HubConnectionBuilder } from "@microsoft/signalr";
-import { api } from "./api.js";
+import { api, SERVER } from "./api.js";
 import Game from "./Game.jsx";
 
 export default function Lobby({ user, onLogout }) {
@@ -23,7 +23,7 @@ export default function Lobby({ user, onLogout }) {
     const load = () => api("games", { token: user.token }).then((list) => list.forEach(upsert)).catch(fail);
 
     const hub = new HubConnectionBuilder()
-      .withUrl("/hub", { accessTokenFactory: () => user.token })
+      .withUrl(`${SERVER}/hub`, { accessTokenFactory: () => user.token })
       .withAutomaticReconnect()
       .build();
     hub.on("gameUpdated", upsert);
