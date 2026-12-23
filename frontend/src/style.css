@@ -1,0 +1,25 @@
+/* Look: a game scribbled on squared paper, in blue and red pen */
+:root { --paper: #fbfdff; --rule: #d6e4f3; --ink: #1d2a4d; --blue: #2453c9; --red: #c93636; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 16px/1.5 system-ui, sans-serif; background:
+  linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 24px 24px,
+  linear-gradient(90deg, var(--rule) 1px, var(--paper) 1px) 0 0 / 24px 24px; }
+main { max-width: 26rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1, h2, .board button, b.x, b.o { font-family: Kalam, cursive; }
+label { display: block; margin-bottom: .75rem; }
+input { display: block; width: 100%; padding: .5rem; font: inherit; border: 2px solid var(--ink); border-radius: 4px; }
+button { padding: .5rem 1rem; font: inherit; cursor: pointer; color: #fff; background: var(--ink); border: 2px solid var(--ink); border-radius: 4px; }
+button.plain, .item { color: var(--ink); background: var(--paper); }
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.row { display: flex; gap: .5rem; align-items: center; }
+.between { justify-content: space-between; }
+.error { color: var(--red); min-height: 1.5rem; }
+ul { list-style: none; padding: 0; }
+.item { display: flex; justify-content: space-between; width: 100%; margin-bottom: .4rem; }
+.item.on { border-color: var(--blue); }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 1rem; background: var(--ink); }
+.board button { aspect-ratio: 1; padding: 0; font-size: 4rem; line-height: 1; background: var(--paper); border: 0; border-radius: 0; }
+.board button:disabled { cursor: default; }
+.board button:enabled:hover { background: #e8f0ff; }
+.x { color: var(--red); }
+.o { color: var(--blue); }

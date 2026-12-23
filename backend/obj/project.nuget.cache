@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "HqrFrUtQ1IM=",
+  "success": true,
+  "projectFilePath": "/Users/chintamani/Downloads/backend/TicTacToe.csproj",
+  "expectedPackageFiles": [
+    "/Users/chintamani/.nuget/packages/dapper/2.1.100/dapper.2.1.100.nupkg.sha512",
+    "/Users/chintamani/.nuget/packages/mysqlconnector/2.6.2/mysqlconnector.2.6.2.nupkg.sha512"
+  ],
+  "logs": []
+}

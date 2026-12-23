@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Project settings: .NET version, null warnings, automatic "using" lines -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <!-- Libraries: Dapper (runs SQL) and MySqlConnector (talks to MySQL) -->
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.*" />
+    <PackageReference Include="MySqlConnector" Version="2.*" />
+  </ItemGroup>
+</Project>
