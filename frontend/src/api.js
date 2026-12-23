@@ -1,3 +1,8 @@
+
+
+// Backend address
+export const SERVER = "http://localhost:5217";
+
 // One helper for every call to the backend
 export async function api(path, { token, body, method = body ? "POST" : "GET" } = {}) {
   const headers = {};
@@ -6,7 +11,7 @@ export async function api(path, { token, body, method = body ? "POST" : "GET" } 
 
   let res;
   try {
-    res = await fetch(`/api/${path}`, { method, headers, body: body && JSON.stringify(body) });
+    res = await fetch(`${SERVER}/api/${path}`, { method, headers, body: body && JSON.stringify(body) });
   } catch {
     // fetch only throws when no response arrives at all
     throw new Error("Could not reach the server. Is the backend running?");
