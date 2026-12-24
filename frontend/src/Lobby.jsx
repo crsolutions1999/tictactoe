@@ -29,12 +29,16 @@ export default function Lobby({ user, onLogout }) {
     hub.on("gameUpdated", upsert);
     hub.onreconnected(load); // catch up on anything missed
 
-    const started = hub.start().then(load).catch(() => {
-      load();
+    load(); // show games even if the websocket is slow or broken
+
+    const started = hub.start().then(load).catch((e) => {
+      console.error("WebSocket failed:", e);
       setError("Live updates are off. Refresh the page to reconnect.");
     });
 
-    return () => { started.finally(() => hub.stop()); };
+    return () => {
+      started.finally(() => hub.stop());
+    };
   }, [user.token]);
 
   // Run an action; the server replies with the updated game
