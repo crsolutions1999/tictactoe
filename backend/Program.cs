@@ -35,7 +35,8 @@ builder.Services.AddSingleton<Database>();  // one shared Database object
 
 // CORS: lets a page on another local port (the frontend) call this API directly.
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
-    .SetIsOriginAllowed(origin => new Uri(origin).IsLoopback)   // localhost only
+    .SetIsOriginAllowed(origin => new Uri(origin).IsLoopback
+        || origin == "https://crsolutions1999.github.io")
     .AllowAnyHeader()
     .AllowAnyMethod()
     .AllowCredentials()));
